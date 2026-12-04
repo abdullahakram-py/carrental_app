@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class Cardetail extends StatefulWidget {
   const new({super.key});
-
+  
   @override
   State<Cardetail> createState() => _CardetailState();
 }
@@ -14,8 +14,8 @@ class _CardetailState extends State<Cardetail> {
       appBar: AppBar(
         actions: [
           Icon(Icons.favorite_border_outlined,color: Color.fromARGB(255, 50, 211, 74),size: 30,)
-        ],
-        
+          ],
+          
       ),
       body: SingleChildScrollView(
         child: Column(

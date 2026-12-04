@@ -1,5 +1,6 @@
 import 'package:carrental_app/cardetail.dart';
 import 'package:carrental_app/pickup.dart';
+import 'package:carrental_app/request.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -20,7 +21,7 @@ class MyApp extends StatelessWidget {
       
       colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: Pickup(),
+      home: Request(),
     );
   }
 }
