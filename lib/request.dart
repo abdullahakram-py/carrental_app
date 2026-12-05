@@ -13,7 +13,7 @@ class _RequestState extends State<Request> {
     return Scaffold(
       appBar: AppBar(
         leading: Icon(Icons.arrow_back_ios),
-        title: Text("Request to Book",style: TextStyle(fontSize: 16),),
+        title: Center(child: Text("Request to Book",style: TextStyle(fontSize: 16),)),
         
       ),
       body: Column(
@@ -175,6 +175,39 @@ class _RequestState extends State<Request> {
           ),
         ],
       ),
+      bottomNavigationBar: Container(
+            height: 100,
+            width: MediaQuery.of(context).size.width,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.only(topLeft:Radius.circular(20),topRight: Radius.circular(20)),
+              color: Colors.black
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(18.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text("\$32.63/h",style: TextStyle(fontSize: 16,color: Colors.white),),
+                      Text("Total Amount ",style: TextStyle(fontSize: 12,color: Colors.grey),),
+                    ],
+                  ),
+                  Container(
+                    height: 45,
+                    width: 150,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(15),
+                      color: Color.fromARGB(255, 50, 211, 74)
+                    ),child:
+                    Center(child: Text("Proceed to Pay",style: TextStyle(fontSize: 16,color: Colors.white),)),
+                  )
+                ],
+              ),
+            ),
+          )
+          ,
     );
   }
 }
