@@ -229,18 +229,37 @@ class _HomeState extends State<Home> {
         
       ),
       bottomNavigationBar: Container(
-        height: 75,
+        height: 95,
         width: MediaQuery.of(context).size.width,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.only(topLeft: Radius.circular(20),topRight: Radius.circular(20)),
           color: Colors.black,
 
         ),
-        child: Row(
-          children: [
-            Icon(Icons.message,size: 20,color: Colors.grey,),
-            Text("Messages",style: Tx,)
-          ],
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Row(
+            children: [
+              Column(
+                children: [
+                  Icon(Icons.message,size: 20,color: Colors.grey,),
+                  Text("Messages",style: TextStyle(fontSize: 12,color: Colors.grey),),
+                ],
+              ),
+              Column(
+                children: [
+                  Icon(Icons.trip_origin,size: 20,color: Colors.grey,),
+                  Text("Trips",style: TextStyle(fontSize: 12,color: Colors.grey),),
+                ],
+              ),
+              Column(
+                children: [
+                  Icon(Icons.message,size: 20,color: Colors.grey,),
+                  Text("Messages",style: TextStyle(fontSize: 12,color: Colors.grey),),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
