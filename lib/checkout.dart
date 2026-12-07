@@ -183,102 +183,109 @@ class _CheckoutState extends State<Checkout> {
             ): Container(),
                         Row(
                           children: [
-                            Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: Container(
-                                width: MediaQuery.of(context).size.width*0.6,
-                                child: Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: TextFormField(
-                                  onChanged: (value) {
-                                    if(valid.text.isEmpty){
-                                      setState(() {
-                                        isvalid=true;
-                                      });
-                                    }
-                                    else{
-                                      setState(() {
-                                        isvalid=false;
-                                      });
-                                    }
-                                  },
-                                  controller: valid,
-                                  decoration: InputDecoration(
-                                    border: InputBorder.none,
-                                    hintText: "Valid Thru (mm/yy)",hintStyle: TextStyle(fontSize: 12,color: Colors.grey),
-                                    enabledBorder: OutlineInputBorder(
-                                    
-                                    borderSide: BorderSide(
-                                      color: Colors.grey
-                                    )
-                                    ),
-                                    focusedBorder:OutlineInputBorder(
-                                      borderSide: BorderSide(
-                                        color: Colors.black
+                            Column(
+                                 crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Container(
+                                    width: MediaQuery.of(context).size.width*0.6,
+                                    child: Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: TextFormField(
+                                      onChanged: (value) {
+                                        if(valid.text.isEmpty){
+                                          setState(() {
+                                            isvalid=true;
+                                          });
+                                        }
+                                        else{
+                                          setState(() {
+                                            isvalid=false;
+                                          });
+                                        }
+                                      },
+                                      controller: valid,
+                                      decoration: InputDecoration(
+                                        border: InputBorder.none,
+                                        hintText: "Valid Thru (mm/yy)",hintStyle: TextStyle(fontSize: 12,color: Colors.grey),
+                                        enabledBorder: OutlineInputBorder(
+                                        
+                                        borderSide: BorderSide(
+                                          color: Colors.grey
+                                        )
+                                        ),
+                                        focusedBorder:OutlineInputBorder(
+                                          borderSide: BorderSide(
+                                            color: Colors.black
+                                          ),
+                                          
+                                        )
                                       ),
-                                      
-                                    )
-                                  ),
-                                ),
-                              ),
-                              
-                              ),
-                            ),
-                              isvalid==true?
-                        Row(
-              children: [
-                SizedBox(width: 30,),
-                Text("Enter Valid Thru (mm/yy)",style: TextStyle(fontSize: 12,color:Color.fromARGB(255, 232, 73, 29)),),
-              ],
-            ): Container(),
-                            
-                            Container(
-                              width: MediaQuery.of(context).size.width*0.30,
-                              child: Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: TextFormField(
-                                onChanged: (value) {
-                                  if(CVV.text.isEmpty){
-                                    setState(() {
-                                      isCVV=true;
-                                    });
-                                  }
-                                  else{
-                                    setState(() {
-                                      isCVV=false;
-                                    });
-                                  }
-                                },
-                                controller: CVV,
-                                decoration: InputDecoration(
-                                  border: InputBorder.none,
-                                  hintText: "CVV",hintStyle: TextStyle(fontSize: 12,color: Colors.grey),
-                                  enabledBorder: OutlineInputBorder(
-                                  
-                                  borderSide: BorderSide(
-                                    color: Colors.grey
-                                  )
-                                  ),
-                                  focusedBorder:OutlineInputBorder(
-                                    borderSide: BorderSide(
-                                      color: Colors.black
                                     ),
-                                    
-                                  )
+                                  ),
+                                  
+                                  ),
                                 ),
-                              ),
+                                  isvalid==true?
+                                                    Row(
+                                          children: [
+                                            SizedBox(width: 30,),
+                                            Text("Enter Valid Thru (mm/yy)",style: TextStyle(fontSize: 12,color:Color.fromARGB(255, 232, 73, 29)),),
+                                          ],
+                                        ): Container(),
+                              ],
                             ),
-                            ),
-                              isCVV==true?
-                        Row(
-              children: [
-                SizedBox(width: 30,),
-                Text("Enter your CVV!",style: TextStyle(fontSize: 12,color:Color.fromARGB(255, 232, 73, 29)),),
-              ],
-            ): Container(),
                             
+                            
+
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Container(
+                                  width: MediaQuery.of(context).size.width*0.30,
+                                  child: Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: TextFormField(
+                                    onChanged: (value) {
+                                      if(CVV.text.isEmpty){
+                                        setState(() {
+                                          isCVV=true;
+                                        });
+                                      }
+                                      else{
+                                        setState(() {
+                                          isCVV=false;
+                                        });
+                                      }
+                                    },
+                                    controller: CVV,
+                                    decoration: InputDecoration(
+                                      border: InputBorder.none,
+                                      hintText: "CVV",hintStyle: TextStyle(fontSize: 12,color: Colors.grey),
+                                      enabledBorder: OutlineInputBorder(
+                                      
+                                      borderSide: BorderSide(
+                                        color: Colors.grey
+                                      )
+                                      ),
+                                      focusedBorder:OutlineInputBorder(
+                                        borderSide: BorderSide(
+                                          color: Colors.black
+                                        ),
+                                        
+                                      )
+                                    ),
+                                  ),
+                                ),
+                                ),
+                              isCVV==true?
+                                                Text("Enter your CVV!",style: TextStyle(fontSize: 12,color:Color.fromARGB(255, 232, 73, 29)),): Container(),
+                              ],
+                            ),
                           ],
                         ),
+                         
                         Text("Please ensure your card can be used for online transactions.",style: TextStyle(fontSize: 12,color: Colors.grey),),
                     
                       ],
