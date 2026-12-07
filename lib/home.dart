@@ -8,6 +8,8 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
+  
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -239,6 +241,7 @@ class _HomeState extends State<Home> {
         child: Padding(
           padding: const EdgeInsets.all(8.0),
           child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               Column(
                 children: [
@@ -252,10 +255,26 @@ class _HomeState extends State<Home> {
                   Text("Trips",style: TextStyle(fontSize: 12,color: Colors.grey),),
                 ],
               ),
+              Container(
+                      height: 45,
+                      width: 45,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle
+                        ,
+                        
+                        color: Color.fromARGB(255, 50, 211, 74)
+                      ),child:Center(child: Icon(Icons.energy_savings_leaf_outlined,color: Colors.white,size: 30,))
+                    ),
               Column(
                 children: [
-                  Icon(Icons.message,size: 20,color: Colors.grey,),
-                  Text("Messages",style: TextStyle(fontSize: 12,color: Colors.grey),),
+                  Icon(Icons.favorite_border_outlined,size: 20,color: Colors.grey,),
+                  Text("Favorites",style: TextStyle(fontSize: 12,color: Colors.grey),),
+                ],
+              ),
+              Column(
+                children: [
+                  Icon(Icons.account_circle_outlined,size: 20,color: Colors.grey,),
+                  Text("Host",style: TextStyle(fontSize: 12,color: Colors.grey),),
                 ],
               ),
             ],
