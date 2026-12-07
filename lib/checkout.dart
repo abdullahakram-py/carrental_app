@@ -224,9 +224,16 @@ class _CheckoutState extends State<Checkout> {
                               
                               ),
                             ),
+                              isvalid==true?
+                        Row(
+              children: [
+                SizedBox(width: 30,),
+                Text("Enter Valid Thru (mm/yy)",style: TextStyle(fontSize: 12,color:Color.fromARGB(255, 232, 73, 29)),),
+              ],
+            ): Container(),
                             
                             Container(
-                              width: MediaQuery.of(context).size.width*0.35,
+                              width: MediaQuery.of(context).size.width*0.30,
                               child: Padding(
                               padding: const EdgeInsets.all(8.0),
                               child: TextFormField(

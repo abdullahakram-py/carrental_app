@@ -13,6 +13,7 @@ class _HomeState extends State<Home> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(),
       body: Padding(
         padding: const EdgeInsets.all(8.0),
         child: Column(
@@ -187,43 +188,46 @@ class _HomeState extends State<Home> {
                 ],
               ),
             ),
-            Container(
-              height: 180,
-              width: MediaQuery.of(context).size.width*0.5,
-                decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20),
-                        
-                        border: Border.all(
-                          color: Colors.grey
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Container(
+                height: 180,
+                width: MediaQuery.of(context).size.width*0.5,
+                  decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(20),
+                          
+                          border: Border.all(
+                            color: Colors.grey
+                          ),
                         ),
-                      ),
-                      child: Column(
-                        children: [
-                          Container(
-                            height: 110,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.only(topLeft: Radius.circular(20),topRight: Radius.circular(20)),
-                              image: DecorationImage(
-                          fit: BoxFit.cover,
-                          image: NetworkImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDWdOk7CvPZWhrlqtW1aNNo_RC1j7eP_rrMp5vdskC5cvD0JxLMVz0-fgM&s=10")),
-                            ),
-                            child: Row(
-                              
-                              children: [
-                                Container(
-                                  height: 20,
-                                  width: 20,
-                                  decoration: BoxDecoration(
-                                    color: const Color.fromARGB(161, 255, 255, 255),
-                                    shape: BoxShape.circle
-                                  ),
-                                  child: Center(child: Icon(Icons.favorite_border_outlined,color: Colors.black,size: 15,)),
-                                )
-                              ],
-                            ),
-                          )
-                        ],
-                      ),
+                        child: Column(
+                          children: [
+                            Container(
+                              height: 110,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.only(topLeft: Radius.circular(20),topRight: Radius.circular(20)),
+                                image: DecorationImage(
+                            fit: BoxFit.cover,
+                            image: NetworkImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDWdOk7CvPZWhrlqtW1aNNo_RC1j7eP_rrMp5vdskC5cvD0JxLMVz0-fgM&s=10")),
+                              ),
+                              child: Row(
+                                
+                                children: [
+                                  Container(
+                                    height: 20,
+                                    width: 20,
+                                    decoration: BoxDecoration(
+                                      color: const Color.fromARGB(161, 255, 255, 255),
+                                      shape: BoxShape.circle
+                                    ),
+                                    child: Center(child: Icon(Icons.favorite_border_outlined,color: Colors.black,size: 15,)),
+                                  )
+                                ],
+                              ),
+                            )
+                          ],
+                        ),
+              ),
             ),
 
           ],
