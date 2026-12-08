@@ -1,5 +1,6 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:pinch_zoom/pinch_zoom.dart';
 
 class Home extends StatefulWidget {
@@ -46,16 +47,16 @@ class _HomeState extends State<Home> {
               ))
               .toList(),
                 )),
-                PinchZoom(
-            maxScale: 2.5,
-            onZoomStart: () {
-              print('Start zooming cat');
-            },
-            onZoomEnd: () {
-              print('Stop zooming cat');
-            },
-            child: Image.network('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDWdOk7CvPZWhrlqtW1aNNo_RC1j7eP_rrMp5vdskC5cvD0JxLMVz0-fgM&s=10'),
-          ),
+                Text(
+  'This is Google Fonts',
+  style: GoogleFonts.anaheim(
+    textStyle: Theme.of(context).textTheme.displayLarge,
+    fontSize: 48,
+    fontWeight: FontWeight.w700,
+    fontStyle: FontStyle.italic,
+  ),
+),
+                
           PinchZoom(
             maxScale: 2.5,
             onZoomStart: () {
@@ -66,6 +67,8 @@ class _HomeState extends State<Home> {
             },
             child: Image.network('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDWdOk7CvPZWhrlqtW1aNNo_RC1j7eP_rrMp5vdskC5cvD0JxLMVz0-fgM&s=10'),
           ),
+          
+
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [

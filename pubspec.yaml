@@ -36,6 +36,8 @@ dependencies:
   cupertino_icons: ^1.0.8
   carousel_slider: ^5.1.2
   pinch_zoom: ^2.0.1
+  google_fonts: ^9.0.0
+  native_liquid_glass: ^0.3.2
 
 dev_dependencies:
   flutter_test:
