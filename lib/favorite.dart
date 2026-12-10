@@ -18,6 +18,7 @@ class _FavoriteState extends State<Favorite> {
             padding: const EdgeInsets.all(8.0),
             child: Column(
               children: [
+                
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [

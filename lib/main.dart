@@ -4,6 +4,7 @@ import 'package:carrental_app/favorite.dart';
 import 'package:carrental_app/home.dart';
 import 'package:carrental_app/packages.dart';
 import 'package:carrental_app/pickup.dart';
+import 'package:carrental_app/quizdesign.dart';
 import 'package:carrental_app/request.dart';
 import 'package:flutter/material.dart';
 
@@ -25,7 +26,7 @@ class MyApp extends StatelessWidget {
       
       colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home:MyApp(),
+      home:Quizdesign(),
     );
   }
 }

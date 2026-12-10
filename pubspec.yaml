@@ -40,6 +40,11 @@ dependencies:
   
   country_picker: ^2.0.28
   
+  u_credit_card: ^1.6.0
+  flutter_credit_card: ^4.1.0
+  circular_countdown_timer: ^0.2.4
+  linear_progress_bar: ^3.0.0
+  
 
 dev_dependencies:
   flutter_test:

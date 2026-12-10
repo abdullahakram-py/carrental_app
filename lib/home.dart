@@ -2,6 +2,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:pinch_zoom/pinch_zoom.dart';
+import 'package:u_credit_card/u_credit_card.dart';
 
 class Home extends StatefulWidget {
   const new({super.key});
@@ -28,7 +29,13 @@ class _HomeState extends State<Home> {
         padding: const EdgeInsets.all(8.0),
         child: SingleChildScrollView(
           child: Column(
+
             children: [
+              CreditCardUi(
+  cardHolderFullName: 'John Doe',
+  cardNumber: '1234567812345678',
+  validThru: '10/24',
+),
                 Container(
             child: CarouselSlider(
           options: CarouselOptions(
@@ -151,7 +158,7 @@ class _HomeState extends State<Home> {
                   
                 ),
               ),
-              
+
                 Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: Row(
