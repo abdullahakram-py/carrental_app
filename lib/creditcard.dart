@@ -18,8 +18,6 @@ class MySampleState extends State<MySample> {
   String cardHolderName = '';
   String cvvCode = '';
   bool isCvvFocused = false;
-  bool useGlassMorphism = false;
-  bool useFloatingAnimation = true;
   final OutlineInputBorder border = OutlineInputBorder(
     borderSide: BorderSide(
       color: Colors.grey.withValues(alpha: 0.7),
@@ -105,19 +103,13 @@ class MySampleState extends State<MySample> {
                       ),
                     ),
                     CreditCardWidget(
-                      enableFloatingCard: useFloatingAnimation,
+                      enableFloatingCard: true,
                       glassmorphismConfig: _getGlassmorphismConfig(),
                       cardNumber: cardNumber,
                       expiryDate: expiryDate,
                       cardHolderName: cardHolderName,
                       cvvCode: cvvCode,
                       bankName: 'UBL',
-                      frontCardBorder: useGlassMorphism
-                          ? null
-                          : Border.all(color: Colors.grey),
-                      backCardBorder: useGlassMorphism
-                          ? null
-                          : Border.all(color: Colors.grey),
                       showBackView: isCvvFocused,
                       obscureCardNumber: true,
                       obscureCardCvv: true,
@@ -126,8 +118,8 @@ class MySampleState extends State<MySample> {
                           ? const Color(0xFFF9EED2)
                           : const Color(0xFF242424),
                       isSwipeGestureEnabled: true,
-                      onCreditCardWidgetChange:
-                          (CreditCardBrand creditCardBrand) {},
+                          onCreditCardWidgetChange:
+                              (CreditCardBrand creditCardBrand) {},
                     ),
                     Expanded(
                       child: SingleChildScrollView(
@@ -162,47 +154,6 @@ class MySampleState extends State<MySample> {
                                 ),
                               ),
                               onCreditCardModelChange: onCreditCardModelChange,
-                            ),
-                            const SizedBox(height: 20),
-                            Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 16),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: <Widget>[
-                                  const Text('Glassmorphism'),
-                                  const Spacer(),
-                                  Switch(
-                                    value: useGlassMorphism,
-                                    inactiveTrackColor: Colors.grey,
-                                    activeThumbColor: Colors.white,
-                                    activeTrackColor: const Color(0xFFE5D1B2),
-                                    onChanged: (bool value) => setState(() {
-                                      useGlassMorphism = value;
-                                    }),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 16),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: <Widget>[
-                                  const Text('Floating Card'),
-                                  const Spacer(),
-                                  Switch(
-                                    value: useFloatingAnimation,
-                                    inactiveTrackColor: Colors.grey,
-                                    activeThumbColor: Colors.white,
-                                    activeTrackColor: const Color(0xFFE5D1B2),
-                                    onChanged: (bool value) => setState(() {
-                                      useFloatingAnimation = value;
-                                    }),
-                                  ),
-                                ],
-                              ),
                             ),
                             const SizedBox(height: 20),
                             GestureDetector(
@@ -268,24 +219,19 @@ class MySampleState extends State<MySample> {
     );
   }
 
-  Glassmorphism? _getGlassmorphismConfig() {
-    if (!useGlassMorphism) {
-      return null;
-    }
-
+  Glassmorphism _getGlassmorphismConfig() {
     final LinearGradient gradient = LinearGradient(
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
       colors: <Color>[
-        Colors.grey.withValues(alpha: 0.2),
-        Colors.grey.withValues(alpha: 0.2),
+        Colors.white.withValues(alpha: 0.18),
+        const Color(0xFF82D9F5).withValues(alpha: 0.10),
+        Colors.white.withValues(alpha: 0.08),
       ],
-      stops: const <double>[0.3, 0],
+      stops: const <double>[0.0, 0.55, 1.0],
     );
 
-    return isLightTheme
-        ? Glassmorphism(blurX: 8.0, blurY: 16.0, gradient: gradient)
-        : Glassmorphism.defaultConfig();
+    return Glassmorphism(blurX: 12.0, blurY: 12.0, gradient: gradient);
   }
 
   void onCreditCardModelChange(CreditCardModel creditCardModel) {
