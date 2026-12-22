@@ -2,6 +2,7 @@ import 'package:carrental_app/cardetail.dart';
 import 'package:carrental_app/checkout.dart';
 import 'package:carrental_app/favorite.dart';
 import 'package:carrental_app/home.dart';
+import 'package:carrental_app/meals.dart';
 import 'package:carrental_app/packages.dart';
 import 'package:carrental_app/pickup.dart';
 import 'package:carrental_app/quizdesign.dart';
@@ -27,7 +28,7 @@ class MyApp extends StatelessWidget {
       
       colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home:Recipe(),
+      home:Meals(),
     );
   }
 }

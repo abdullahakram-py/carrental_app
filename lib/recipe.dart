@@ -32,6 +32,7 @@ class _RecipeState extends State<Recipe> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      
       body: ListView.builder(
         itemCount: Data.length,
         itemBuilder: (context,index)=>
