@@ -29,7 +29,7 @@ class _MealsState extends State<Meals> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: ListView.builder(itemBuilder: (context,index)=>
+      body:GridView.count(crossAxisCount: 2,children: List.generate(Data.length, (index)=>
       Column(
         children: [
         Text(Data[index]['strMeal']),
@@ -38,12 +38,25 @@ class _MealsState extends State<Meals> {
         Text(Data[index]['strArea']),
         Text(Data[index]['strCountry']),
         
+        ]
+      ),
+      ))
+      
+      //  ListView.builder(itemBuilder: (context,index)=>
+      // Column(
+      //   children: [
+      //   Text(Data[index]['strMeal']),
+      //   Image.network(Data[index]['strMealThumb']),
+      //   Text(Data[index]['idMeal']),
+      //   Text(Data[index]['strArea']),
+      //   Text(Data[index]['strCountry']),
+        
         
         
 
-        ],
-      )
-      ),
+      //   ],
+      // )
+      // ),
     );
   }
 }
